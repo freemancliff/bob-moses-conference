@@ -225,6 +225,14 @@ h1,h2,h3,h4 { font-family:var(--display); font-weight:700; text-transform:upperc
 .gallery > :nth-child(1) { grid-column:span 2; grid-row:span 2; }
 .gallery > :nth-child(4), .gallery > :nth-child(7) { grid-column:span 2; }
 .gallery .media { height:100%; }
+/* Tapestry: many tiles from every conference, packed densely with a few larger anchors */
+.gallery--tapestry { grid-auto-flow:dense; gap:10px; }
+.gallery--tapestry > :nth-child(n) { grid-column:auto; grid-row:auto; }
+.gallery--tapestry > :nth-child(1) { grid-column:span 2; grid-row:span 2; }
+.gallery--tapestry > :nth-child(6), .gallery--tapestry > :nth-child(14) { grid-row:span 2; }
+.gallery--tapestry > :nth-child(9) { grid-column:span 2; grid-row:span 2; }
+.gallery--tapestry > :nth-child(12) { grid-column:span 2; }
+@media (max-width:860px) { .gallery--tapestry { grid-template-columns:repeat(2,1fr); } .gallery--tapestry > :nth-child(n) { grid-column:auto; grid-row:auto; } .gallery--tapestry > :nth-child(1), .gallery--tapestry > :nth-child(9) { grid-column:span 2; } }
 
 /* ══════════════════════════════════════════
    TIMELINE (program / agenda)
@@ -510,6 +518,7 @@ p, li, blockquote, dd, .lead, .person-bio, .card-text, .timeline .what, .muted, 
 /* "Remaking America:" always on one line; wider home hero panel with a heading that scales to fit it */
 .nowrap { white-space:nowrap; }
 .hero-inner--home { grid-template-columns:1.2fr .8fr; }
+.hero-inner--home.hero-inner--solo { grid-template-columns:minmax(0,820px); }
 @media (max-width:1000px) { .hero-inner--home { grid-template-columns:1fr; } }
 .hero .next-card { container-type:inline-size; }
 .hero .next-card h2 { font-size:clamp(1.1rem,7.2cqw,1.9rem); line-height:1.15; }

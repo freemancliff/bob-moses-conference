@@ -5,25 +5,25 @@ import { mit2026, program, breakouts, highlights, featuredPeople } from "@/lib/m
 import { ejiDay } from "@/lib/eji-photos";
 import MediaSlot from "@/components/MediaSlot";
 import Avatar from "@/components/Avatar";
-import MitRegisterButton from "@/components/MitRegisterButton";
 import SponsorGrid from "@/components/SponsorGrid";
 import MacArthurBand from "@/components/MacArthurBand";
 import BookLink from "@/components/BookLink";
 import SpeakerBooks from "@/components/SpeakerBooks";
 import CreditedPhoto from "@/components/CreditedPhoto";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
-import { videos } from "@/lib/videos";
+import VideoGrid from "@/components/VideoGrid";
+import { videos, videosFor, PLAYLISTS } from "@/lib/videos";
 import PhotoGallery from "@/components/PhotoGallery";
 import { pageMeta, partTwoEventJsonLd } from "@/lib/seo";
 import { findMedia } from "@/lib/media";
-import { archivePhotos } from "@/lib/archive-photos";
 import { mitAerial, mitKillianCourt, mitGreatDome } from "@/lib/online-photos";
+import { mitPhotoSections } from "@/lib/mit-photos";
 
 export const metadata: Metadata = pageMeta({
   title: "Part II at MIT: Remaking America, Nov 21, 2026",
   path: "/2026mit",
   description:
-    "Part II of Remaking America: The Work Before Us, celebrating 45 years of the MacArthur Fellows Program. Free to attend, Nov 21, 2026 at MIT in Cambridge, MA. Register.",
+    "Part II of Remaking America: The Work Before Us took place Nov 21, 2026 at MIT in Cambridge, MA, celebrating 45 years of the MacArthur Fellows Program. See the program and photos.",
 });
 
 export default function Mit2026Page() {
@@ -31,9 +31,6 @@ export default function Mit2026Page() {
   const promoDropped = !!findMedia("mit/promo-video", "video");
   // Promo video: "Jim Crow: The Zipper That Kept the Country Together" (Part I). A file at public/media/mit/promo-video.* replaces it.
   const promo = videos.find((v) => v.id === "Dzzggsx94bg")!;
-  const gallery2023 = ["03", "08", "04", "05"].map(
-    (n) => archivePhotos["2023"].find((p) => p.src.endsWith(`/${n}.jpg`))!,
-  );
   return (
     <>
       <script
@@ -76,7 +73,9 @@ export default function Mit2026Page() {
               {mit2026.tagline}
             </p>
             <div className="btn-row">
-              <MitRegisterButton />
+              <a className="btn btn--primary" href="#photos">
+                See the Photos
+              </a>
               <a
                 className="btn btn--ghost"
                 href={SITE.donateUrl}
@@ -100,7 +99,6 @@ export default function Mit2026Page() {
             <div className="infobar-item">
               <span>Time</span>
               <strong>{mit2026.hours}</strong>
-              <span style={{ display: "block", marginTop: 4, fontSize: ".82rem", opacity: 0.8 }}>{mit2026.checkIn}</span>
             </div>
             <div className="infobar-item">
               <span>Place</span>
@@ -125,8 +123,8 @@ export default function Mit2026Page() {
             <h2>A Day to Learn, Listen, and Strategize</h2>
             <p className="lead">
               {mit2026.partLabel} of the 2026 Bob Moses Legacy Conference
-              celebrates the 45th anniversary of the MacArthur Fellows Program.
-              One day at MIT brings together a keynote, a conversation between two
+              celebrated the 45th anniversary of the MacArthur Fellows Program.
+              One day at MIT brought together a keynote, a conversation between two
               MacArthur Fellows, a documentary screening, a fireside chat, and
               working sessions on the carceral state, with food, music, art, and
               camaraderie.
@@ -163,7 +161,7 @@ export default function Mit2026Page() {
               <div className="eyebrow">Then · 3:00 – 4:00 pm</div>
               <h3>Breakout Groups</h3>
               <p className="lead">
-                After the Fireside Chat, break out to learn, listen, and
+                After the Fireside Chat, participants broke out to learn, listen, and
                 strategize in five working sessions.
               </p>
             </div>
@@ -175,9 +173,6 @@ export default function Mit2026Page() {
                 </article>
               ))}
             </div>
-          </div>
-          <div className="center-row">
-            <MitRegisterButton />
           </div>
         </div>
       </section>
@@ -212,11 +207,39 @@ export default function Mit2026Page() {
             ))}
           </ol>
           <div className="center-row">
-            <MitRegisterButton />
             <a className="btn btn--ghost" href={mit2026.flyerUrl} download>
               Download the Flyer
             </a>
           </div>
+        </div>
+      </section>
+
+      {videosFor("2026-mit").length > 0 && (
+        <section className="section section--dark" id="sessions" aria-labelledby="sessions-title">
+          <div className="container">
+            <div className="section-head section-head--center">
+              <div className="eyebrow">Watch</div>
+              <h2 id="sessions-title">Sessions from MIT</h2>
+              <p className="lead">Recordings from Part II of the Bob Moses Legacy Conference. More are being added.</p>
+            </div>
+            <VideoGrid items={videosFor("2026-mit")} />
+            {PLAYLISTS["2026-mit"] && (
+              <div className="center-row">
+                <a className="btn btn--ghost" href={PLAYLISTS["2026-mit"]} target="_blank" rel="noreferrer">Open the Playlist on YouTube</a>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className="section section--black" id="photos" aria-labelledby="photos-title">
+        <div className="container">
+          <div className="section-head section-head--center">
+            <div className="eyebrow">Part II</div>
+            <h2 id="photos-title">The Day in Photos</h2>
+            <p className="lead">Click any photo to enlarge.</p>
+          </div>
+          <PhotoGallery sections={mitPhotoSections} showCaptions={false} />
         </div>
       </section>
 
@@ -254,16 +277,13 @@ export default function Mit2026Page() {
               position="center 40%"
             />
           </div>
-          <div className="center-row">
-            <MitRegisterButton />
-          </div>
         </div>
       </section>
 
       <section className="section section--cream" id="people">
         <div className="container">
           <div className="section-head section-head--center">
-            <div className="eyebrow">Who You&apos;ll Hear From</div>
+            <div className="eyebrow">Who Joined Us</div>
             <h2>Speakers and Facilitators</h2>
           </div>
           <div className="people-grid people-grid--lg">
@@ -276,54 +296,25 @@ export default function Mit2026Page() {
               </div>
             ))}
           </div>
-          <p
-            className="muted"
-            style={{ textAlign: "center", marginTop: 32, fontStyle: "italic" }}
-          >
-            Additional speakers and details to be announced.
-          </p>
-          <div className="center-row">
-            <MitRegisterButton />
-          </div>
         </div>
       </section>
 
-      <section
-        className="section section--dark"
-        aria-label="Past conference at MIT"
-      >
+      <section className="section cta-band" id="thanks">
         <div className="container">
-          <div className="section-head section-head--center">
-            <div className="eyebrow">Back at MIT</div>
-            <h2>From Our 2023 Conference at the MIT Media Lab</h2>
-          </div>
-          <PhotoGallery variant="mosaic" sections={[{ photos: gallery2023 }]} />
-          <div className="center-row">
-            <MitRegisterButton />
-          </div>
-        </div>
-      </section>
-
-      <section className="section cta-band" id="register">
-        <div className="container">
-          <h2>Register for Part II</h2>
+          <h2>Thank You for Joining Us</h2>
           <p>
-            <strong>Free to attend.</strong> Join us Saturday, November 21 at MIT.
-            Your donation helps make this conference possible, supporting
+            Thank you to everyone who gathered at MIT on Saturday, November 21.
+            Your donation helps make these conferences possible, supporting
             programming and access for all participants.
           </p>
           <div className="btn-row">
-            <MitRegisterButton />
             <a
-              className="btn btn--ghost"
+              className="btn btn--primary"
               href={SITE.donateUrl}
               target="_blank"
               rel="noreferrer"
             >
               Count Me In — Donate
-            </a>
-            <a className="btn btn--ghost" href={mit2026.flyerUrl} download>
-              Download the Flyer
             </a>
           </div>
         </div>
@@ -369,12 +360,12 @@ export default function Mit2026Page() {
         <div className="container">
           <div className="split">
             <div>
-              <div className="eyebrow">Missed Part I?</div>
-              <h2 id="part-one-title">Catch Up on Montgomery</h2>
+              <div className="eyebrow">Part I</div>
+              <h2 id="part-one-title">Relive Montgomery</h2>
               <p className="lead">
                 Part I of the 2026 conference took place October 2–4 in
                 Montgomery, Alabama. Relive it through photos and recordings of
-                the sessions before we gather at MIT.
+                the sessions.
               </p>
               <div className="btn-row" style={{ marginTop: 24 }}>
                 <Link className="btn btn--primary" href="/2026eji#sessions">

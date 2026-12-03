@@ -11,6 +11,7 @@ export const SITE = {
     "https://be.synxis.com/?adult=1&arrive=2026-10-02&chain=10237&child=0&currency=USD&depart=2026-10-04&group=261002BMLC&hotel=48509&level=hotel&locale=en-US&productcurrency=USD&rooms=1",
   youtubeId: "2OyrE8G7Ias",
   channelUrl: "https://www.youtube.com/@BobMosesLegacy",
+  playlistsUrl: "https://www.youtube.com/@BobMosesLegacy/playlists",
 } as const;
 
 // Montgomery 2026 registration (that conference has happened, so this stays false).

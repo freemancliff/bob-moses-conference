@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import SiteSearch from "./SiteSearch";
 
 const LINKS = [
-  { href: "/2026mit", label: "2026 Part II · MIT" },
+  // Hidden for now (Part II is over). Restore with: { href: "/2026mit", label: "2026 Part II · MIT" },
   { href: "/#watch", label: "Watch" },
   { href: "/#archive", label: "Past Conferences" },
   { href: "/bookstore", label: "Bookstore" },

@@ -24,7 +24,7 @@ export type Video = {
 // Where each conference's YouTube playlist lives (for your own reference and "see all" links).
 export const PLAYLISTS: Record<ConferenceKey, string | undefined> = {
   "2026-montgomery": "https://www.youtube.com/playlist?list=PLK3wkexkL8D8",
-  "2026-mit": undefined,
+  "2026-mit": "https://www.youtube.com/playlist?list=PLWsVu_aPmkdc",
   "2025": undefined,
   "2024": "https://www.youtube.com/playlist?list=PLfe6aHzGa9IE",
   "2023": undefined,
@@ -32,6 +32,11 @@ export const PLAYLISTS: Record<ConferenceKey, string | undefined> = {
 };
 
 export const videos: Video[] = [
+  // ── 2026 · MIT (Part II, November 21) ── newest conference first; add more as they are posted
+  { id: "LhJ38jMwi-4", title: "Welcome Address of Bob Moses Legacy Conference Part II", speaker: "Rev. Rahsaan Hall", conference: "2026-mit", minutes: 7, home: true },
+  { id: "EJBfYL3coiA", title: "The Herrenvolk Democracy", speaker: "Dr. Janet Moses", conference: "2026-mit", minutes: 9, home: true },
+  { id: "S7aBQ1DitBk", title: "MacArthur Fellows Conversation: Mass Incarceration and the Rise of the Carceral State", conference: "2026-mit", home: true },
+
   // ── 2026 · Montgomery (5th Annual) ──
   { id: "MNkRbY5aqQA", title: "Welcome: 5th Annual Bob Moses Legacy Conference", speaker: "Benjamin Moynihan", conference: "2026-montgomery", minutes: 6 },
   { id: "zQIlyK_7w0Y", title: "US Steel Pratt Convict Cemetery", speaker: "Dr. Janet Moses", conference: "2026-montgomery", minutes: 3 },
@@ -43,7 +48,6 @@ export const videos: Video[] = [
   { id: "Dzzggsx94bg", title: "Jim Crow: The Zipper That Kept the Country Together", speaker: "Dr. Janet Moses", conference: "2026-montgomery", minutes: 4 },
   { id: "63guucFLrd0", title: "Closing: 5th Annual Bob Moses Legacy Conference", speaker: "Dr. Brian William", conference: "2026-montgomery", minutes: 24 },
 
-  // ── 2026 · MIT (November 21) ── add after the event
   // ── 2025 ──
   // ── 2024 · 3rd Annual (virtual), listed in program order ──
   { id: "CgR4Q4f2akE", title: "Opening Remarks", speaker: "Dr. Janet Moses", conference: "2024", minutes: 14 },

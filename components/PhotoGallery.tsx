@@ -8,7 +8,7 @@ import { CREDIT, type Photo } from "@/lib/eji-photos";
 type Section = { title?: string; photos: Photo[] };
 
 // Click-to-enlarge gallery. Every tile and the enlarged view show the photo credit.
-export default function PhotoGallery({ sections, variant = "grid" }: { sections: Section[]; variant?: "grid" | "mosaic" }) {
+export default function PhotoGallery({ sections, variant = "grid", showCaptions = true }: { sections: Section[]; variant?: "grid" | "mosaic" | "tapestry"; showCaptions?: boolean }) {
   const flat = sections.flatMap((s) => s.photos);
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -41,10 +41,10 @@ export default function PhotoGallery({ sections, variant = "grid" }: { sections:
         return (
           <div className="photo-section" key={si}>
             {s.title && <h3 className="photo-section-title">{s.title}</h3>}
-            <div className={variant === "mosaic" ? "gallery" : "photo-grid"}>
+            <div className={variant === "mosaic" ? "gallery" : variant === "tapestry" ? "gallery gallery--tapestry" : "photo-grid"}>
               {s.photos.map((ph, i) => (
                 <button type="button" className="media gallery-tile" key={ph.src} onClick={() => setOpen(start + i)} aria-label={`Enlarge photo: ${ph.alt}`}>
-                  <Image src={ph.src} alt={ph.alt} fill sizes={variant === "mosaic" ? "(max-width: 860px) 50vw, 25vw" : "(max-width: 600px) 100vw, 360px"} style={{ objectFit: "cover" }} />
+                  <Image src={ph.src} alt={ph.alt} fill sizes={variant !== "grid" ? "(max-width: 860px) 50vw, 25vw" : "(max-width: 600px) 100vw, 360px"} style={{ objectFit: "cover" }} />
                   {CREDIT && <span className="photo-credit">{CREDIT}</span>}
                 </button>
               ))}
@@ -61,7 +61,7 @@ export default function PhotoGallery({ sections, variant = "grid" }: { sections:
             </div>
             <div className="lightbox-bar">
               <div>
-                <div className="lightbox-alt">{flat[open].alt}</div>
+                {showCaptions && <div className="lightbox-alt">{flat[open].alt}</div>}
                 {CREDIT && <div className="lightbox-credit">{CREDIT}</div>}
               </div>
               <div className="lightbox-count">{open + 1} / {flat.length}</div>

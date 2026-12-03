@@ -48,7 +48,7 @@ export const program: ProgramItem[] = [
   { time: "9:15 – 9:45 am", title: "Keynote", detail: "Prof. Brandon Terry", kind: "feature" },
   { time: "9:45 – 10:00 am", title: "Break", kind: "break" },
   { time: "10:00 – 10:05 am", title: "Welcome and Acknowledgement of the 45th Anniversary of MacArthur", detail: "Welcome to MIT and opening of the MacArthur section, Melissa Nobles, Chancellor of MIT", kind: "macarthur" },
-  { time: "10:05 – 11:15 am", title: "MacArthur Conversation", detail: "Mass Incarceration and Rise of the Carceral State. Desmond Meade and Reuben Miller, moderated by Rev. Rahsaan Hall", note: "A short MacArthur film plays right before the conversation.", kind: "macarthur" },
+  { time: "10:05 – 11:15 am", title: "MacArthur Conversation", detail: "Mass Incarceration and Rise of the Carceral State. Desmond Meade and Reuben Miller, moderated by Rev. Rahsaan Hall", note: "A short MacArthur film played right before the conversation.", kind: "macarthur" },
   { time: "11:15 am – 12:00 pm", title: "Lunch & Reflection" },
   { time: "12:00 – 2:00 pm", title: "The Alabama Solution screening", kind: "feature" },
   { time: "2:00 – 2:45 pm", title: "Fireside Chat", detail: "Clara Brooks and Susanne Cordner, moderated by Roeshana Moore-Evans", kind: "feature" },
@@ -77,7 +77,7 @@ export const highlights = [
   {
     kicker: "10:00 am",
     title: "MacArthur Conversation",
-    text: "Desmond Meade (MacArthur Fellow 2021) and Reuben Jonathan Miller (MacArthur Fellow 2022) in conversation on mass incarceration and the rise of the carceral state, moderated by Rev. Rahsaan Hall, CEO of the Urban League of Eastern Massachusetts. A short MacArthur film plays right before.",
+    text: "Desmond Meade (MacArthur Fellow 2021) and Reuben Jonathan Miller (MacArthur Fellow 2022) in conversation on mass incarceration and the rise of the carceral state, moderated by Rev. Rahsaan Hall, CEO of the Urban League of Eastern Massachusetts. A short MacArthur film played right before.",
     accent: "macarthur" as const,
   },
   {

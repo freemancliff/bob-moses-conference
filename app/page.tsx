@@ -8,14 +8,15 @@ import { homeVideos } from "@/lib/videos";
 import MediaSlot from "@/components/MediaSlot";
 import Quotes from "@/components/Quotes";
 import BrandTitle from "@/components/BrandTitle";
-import MitRegisterButton from "@/components/MitRegisterButton";
 import SponsorGrid from "@/components/SponsorGrid";
 import PhotoGallery from "@/components/PhotoGallery";
 import CreditedPhoto from "@/components/CreditedPhoto";
 import Photo from "@/components/Photo";
 import { findMedia } from "@/lib/media";
-import { CREDIT, ejiHero, ejiDay, homeGallery } from "@/lib/eji-photos";
+import { CREDIT, ejiHero, ejiDay } from "@/lib/eji-photos";
+import { homeTapestry } from "@/lib/home-tapestry";
 import { mitGreatDome } from "@/lib/online-photos";
+import { mitMacArthur } from "@/lib/mit-photos";
 
 export const metadata = pageMeta({
   title: "Bob Moses Legacy Conference",
@@ -24,6 +25,10 @@ export const metadata = pageMeta({
   description:
     "The Bob Moses Legacy Conference: 2026 Part I in Montgomery, Part II at MIT on November 21, plus talks, photos and archives from every past conference.",
 });
+
+// Display toggles. Flip to true to bring a section back; the code is kept intact.
+const SHOW_HERO_CONFERENCE_CARD = false; // right-hand "Remaking America" card in the hero
+const SHOW_ATTENDEE_QUOTES = false; // "Quotes from attendees" section
 
 export default function HomePage() {
   const heroIsDropped = !!findMedia("home/hero", "any");
@@ -44,7 +49,9 @@ export default function HomePage() {
           />
         </div>
         <div className="hero-overlay" />
-        <div className="container hero-inner hero-inner--home">
+        <div
+          className={`container hero-inner hero-inner--home${SHOW_HERO_CONFERENCE_CARD ? "" : " hero-inner--solo"}`}
+        >
           <div>
             <div className="eyebrow">Since 2022</div>
             <h1 className="hero-h1--wide">
@@ -58,7 +65,9 @@ export default function HomePage() {
               change.
             </p>
             <div className="btn-row">
-              <MitRegisterButton />
+              <Link className="btn btn--primary" href="/2026mit#photos">
+                View Latest Conference Photos
+              </Link>
               <a
                 className="btn btn--ghost"
                 href={SITE.donateUrl}
@@ -69,13 +78,14 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <aside className="next-card" aria-label="Next conference">
-            <span className="badge">Part II</span>
+          {SHOW_HERO_CONFERENCE_CARD && (
+          <aside className="next-card" aria-label="Latest conference">
+            <span className="badge">Part II · Complete</span>
             <h2>
               <BrandTitle split />
             </h2>
             <p className="card-sub">
-              Continuing at MIT, still in celebration of the 45th anniversary of
+              Concluded at MIT, in celebration of the 45th anniversary of
               the MacArthur Fellows Program.
             </p>
             <dl>
@@ -99,12 +109,15 @@ export default function HomePage() {
               </div>
             </dl>
             <div className="btn-row" style={{ flexDirection: "column" }}>
-              <MitRegisterButton />
+              <Link className="btn btn--primary" href="/2026mit#photos">
+                See the Photos
+              </Link>
               <Link className="btn btn--ghost" href="/2026mit">
-                View Details
+                View the Program
               </Link>
             </div>
           </aside>
+          )}
         </div>
         {!heroIsDropped && CREDIT && (
           <div className="hero-credit">{CREDIT}</div>
@@ -156,7 +169,7 @@ export default function HomePage() {
                 </div>
               </div>
             </article>
-            <article className="part-card part-card--next">
+            <article className="part-card">
               <Photo
                 photo={mitGreatDome}
                 aspect="16/9"
@@ -164,8 +177,11 @@ export default function HomePage() {
                 position="center 30%"
               />
               <div className="part-body">
-                <span className="badge" style={{ alignSelf: "flex-start" }}>
-                  Part II · Next
+                <span
+                  className="badge badge--past"
+                  style={{ alignSelf: "flex-start" }}
+                >
+                  Part II · Complete
                 </span>
                 <h3>
                   <BrandTitle />
@@ -177,7 +193,9 @@ export default function HomePage() {
                   <span className="part-line"><strong>{mit2026.admission}</strong></span>
                 </p>
                 <div className="btn-row">
-                  <MitRegisterButton />
+                  <Link className="btn btn--primary" href="/2026mit#photos">
+                    See the Photos
+                  </Link>
                   <Link className="btn btn--ghost" href="/2026mit">
                     See the Program
                   </Link>
@@ -202,10 +220,10 @@ export default function HomePage() {
             position="center"
           />
           <div>
-            <div className="eyebrow">Part II · November 21, 2026</div>
+            <div className="eyebrow">Part II · November 21, 2026 · Complete</div>
             <h2>Bob Moses Legacy Conference at MIT</h2>
             <p className="lead">
-              Part II celebrates the 45th anniversary of the MacArthur Fellows
+              Part II celebrated the 45th anniversary of the MacArthur Fellows
               Program, with a full day of conversation and strategy in
               Cambridge.
             </p>
@@ -228,13 +246,15 @@ export default function HomePage() {
                 Cordner, moderated by Roeshana Moore-Evans
               </li>
               <li>
-                <strong>Five breakout groups</strong> to learn, listen, and
-                strategize
+                <strong>Five breakout groups</strong> for learning, listening, and
+                strategizing
               </li>
               <li>Food, music, art, and camaraderie</li>
             </ul>
             <div className="btn-row">
-              <MitRegisterButton />
+              <Link className="btn btn--primary" href="/2026mit#photos">
+                See the Photos
+              </Link>
               <Link className="btn btn--ghost" href="/2026mit">
                 See the Program
               </Link>
@@ -262,24 +282,37 @@ export default function HomePage() {
               >
                 Subscribe on YouTube
               </a>
-              <Link className="btn btn--ghost" href="/2026eji#sessions">
-                All 2026 Montgomery Sessions
-              </Link>
+              <a
+                className="btn btn--ghost"
+                href={SITE.playlistsUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Watch Videos
+              </a>
             </div>
           </div>
           <VideoGrid items={homeVideos()} />
         </div>
       </section>
 
-      <Quotes />
+      {SHOW_ATTENDEE_QUOTES && <Quotes />}
 
       <section className="section section--dark" aria-labelledby="moments">
         <div className="container">
           <div className="section-head section-head--center">
             <div className="eyebrow">Moments</div>
             <h2 id="moments">Gathered in Community</h2>
+            <p className="lead">
+              A tapestry of moments from every Bob Moses Legacy Conference,
+              from Cambridge to Montgomery.
+            </p>
           </div>
-          <PhotoGallery variant="mosaic" sections={[{ photos: homeGallery }]} />
+          <PhotoGallery
+            variant="tapestry"
+            showCaptions={false}
+            sections={[{ photos: homeTapestry }]}
+          />
         </div>
       </section>
 
@@ -290,6 +323,17 @@ export default function HomePage() {
             <h2>Every Conference</h2>
           </div>
           <div className="card-grid">
+            <Link className="card card--link year-card is-new" href="/2026mit">
+              <Photo
+                photo={mitMacArthur[1]}
+                className="year-thumb"
+                sizes="(max-width: 600px) 100vw, 320px"
+              />
+              <div className="year">2026</div>
+              <div className="meta">Part II · November 21 · Cambridge, MA</div>
+              <h3>Remaking America: The Work Before Us</h3>
+              <span className="go">View Conference →</span>
+            </Link>
             <Link className="card card--link year-card is-new" href="/2026eji">
               <CreditedPhoto
                 photo={ejiDay.sunday}
